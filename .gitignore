@@ -1,0 +1,3 @@
+#ignore .DS_store files cause like we dont need them bro
+
+*.DS_store
