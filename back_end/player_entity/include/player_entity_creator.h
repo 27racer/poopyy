@@ -1,0 +1,33 @@
+#ifndef PLAYER_ENTITY_CREATOR_H
+#define PLAYER_ENTITY_CREATOR_H
+#include "components.h"
+#include <cstdint>
+ 
+static constexpr uint32_t MAX_ENTITIES = 1000;
+static constexpr uint32_t INVALID_ID   = UINT32_MAX;
+ 
+// --- Component pools ---
+extern Position position[MAX_ENTITIES];
+extern Velocity velocity[MAX_ENTITIES];
+extern Health   health  [MAX_ENTITIES];
+extern Bounding bounding[MAX_ENTITIES];
+extern Weapon   weapon  [MAX_ENTITIES];
+ 
+extern bool has_position[MAX_ENTITIES];
+extern bool has_velocity[MAX_ENTITIES];
+extern bool has_health  [MAX_ENTITIES];
+extern bool has_bounding[MAX_ENTITIES];
+extern bool has_weapon  [MAX_ENTITIES];
+ 
+// --- Entity lifecycle ---
+// Returns a new unique ID, or INVALID_ID if the pool is full.
+uint32_t create_entity();
+ 
+// Strips all components from an entity and returns the slot to the free list.
+void destroy_entity(uint32_t id);
+ 
+// True if the slot currently holds a live entity.
+bool entity_alive(uint32_t id);
+ 
+#endif // PLAYER_ENTITY_CREATOR_H
+ 
