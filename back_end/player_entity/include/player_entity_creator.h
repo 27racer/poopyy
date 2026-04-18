@@ -2,8 +2,8 @@
 #define PLAYER_ENTITY_CREATOR_H
 #include "components.h"
 #include <cstdint>
- 
-static constexpr uint32_t MAX_ENTITIES = 1000;
+
+static constexpr uint32_t MAX_ENTITIES = MAX_PLAYER_ENTITIES;
 static constexpr uint32_t INVALID_ID   = UINT32_MAX;
  
 // --- Component pools ---
