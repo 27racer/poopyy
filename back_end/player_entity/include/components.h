@@ -1,9 +1,15 @@
 #ifndef COMPONENTS_H_INCLUDED
 #define COMPONENTS_H_INCLUDED
 
-static constexpr uint32_t GRAVITY = 1; //not sure about this yet
-static constexpr uint32_t MAX_PLAYER_ENTITIES = 1000; //number of player-like entities
-static constexpr uint32_t CHAR_LIMIT = 32;
+#include <cstdint>
+
+inline constexpr uint32_t GRAVITY = 1; // not sure about this yet
+inline constexpr uint32_t MAX_PLAYER_ENTITIES = 1000; // number of player-like entities
+inline constexpr uint32_t CHAR_LIMIT = 32;
+
+uint32_t get_gravity();
+uint32_t get_max_player_entities();
+uint32_t get_char_limit();
 
 struct Position {
     int x;
@@ -31,9 +37,8 @@ struct Weapon {
     char name[CHAR_LIMIT];
     int dmg;
 };
-//enum class Perks not sure yet
-//not sure yetEntity create_entity() {}
-//keep track of component users
-
+// enum class Perks not sure yet
+// Entity create_entity() {}
+// keep track of component users
 
 #endif
