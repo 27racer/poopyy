@@ -1,10 +1,11 @@
+//uses components to build entities, these entities are stored in a array and sent to other functions that may require it
 #ifndef PLAYER_ENTITY_CREATOR_H
 #define PLAYER_ENTITY_CREATOR_H
 #include "components.h"
 #include <cstdint>
 
-static constexpr uint32_t MAX_ENTITIES = MAX_PLAYER_ENTITIES;
-static constexpr uint32_t INVALID_ID   = UINT32_MAX;
+constexpr uint32_t MAX_ENTITIES = MAX_PLAYER_ENTITIES;
+constexpr uint32_t INVALID_ID   = UINT32_MAX;
  
 // --- Component pools ---
 extern Position position[MAX_ENTITIES];
