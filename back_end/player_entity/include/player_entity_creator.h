@@ -7,18 +7,22 @@
 constexpr uint32_t MAX_ENTITIES = MAX_PLAYER_ENTITIES;
 constexpr uint32_t INVALID_ID   = UINT32_MAX;
  
-// --- Component pools ---
+//does the entity have a component?
+
+extern bool has_position[MAX_ENTITIES];
+extern bool has_velocity[MAX_ENTITIES];
+extern bool has_health  [MAX_ENTITIES];
+extern bool has_bounding[MAX_ENTITIES];
+extern bool has_weapon  [MAX_ENTITIES];
+
+//hold the values for each component
 extern Position position[MAX_ENTITIES];
 extern Velocity velocity[MAX_ENTITIES];
 extern Health   health  [MAX_ENTITIES];
 extern Bounding bounding[MAX_ENTITIES];
 extern Weapon   weapon  [MAX_ENTITIES];
  
-extern bool has_position[MAX_ENTITIES];
-extern bool has_velocity[MAX_ENTITIES];
-extern bool has_health  [MAX_ENTITIES];
-extern bool has_bounding[MAX_ENTITIES];
-extern bool has_weapon  [MAX_ENTITIES];
+uint32_t free_list[MAX_ENTITIES]; 
  
 // --- Entity lifecycle ---
 // Returns a new unique ID, or INVALID_ID if the pool is full.

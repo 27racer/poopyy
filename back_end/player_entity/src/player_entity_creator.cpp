@@ -18,9 +18,12 @@ bool has_weapon  [MAX_ENTITIES];
 //initialize the free list
 bool free_list[MAX_ENTITIES];
 
-for (uint32_t i = 0; i < MAX_ENTITIES; i++) {
-    free_list[i] = true; //true means the slot is free
+void create_list(){
+    for(uint32_t i = 0; i < MAX_ENTITIES; i++) {
+        free_list[i] = true; //true means the slot is free
+    }    
 }
+
 
 uint32_t create_entity() {
     for (uint32_t i = 0; i < MAX_ENTITIES; i++) {
