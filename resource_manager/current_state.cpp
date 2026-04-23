@@ -8,7 +8,7 @@
 
 std::string line;
 std::ifstream file;
-std::string[MAX_PLAYER_ENTITIES] entities;
+std::vector<std::vector<std::string>> entities;
 
 ifstream file("placeholder.txt");
 
@@ -17,13 +17,19 @@ void read_entity_file(file){
         std::cerr << "Error: could not open file" << std::endl;
         return;
     }
-    std::vector<std::string> entity_instance;
+    
     while(std::getline(file,line)){
-        std::string x;
-        line >> x;
-        entity_instance.push_back(x);
+        std::vector<std::string> entity_instance;
+        while (line >> x){
+            entity_instance.push_back(x);
+
+        }
+        entities.push_back(entity_instance);
     }
+    file.close();
 }
+
+update
 
 void write_entity_file(file){
     while 

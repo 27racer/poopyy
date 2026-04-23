@@ -17,6 +17,7 @@ bool has_weapon  [MAX_ENTITIES];
 
 //initialize the free list
 bool free_list[MAX_ENTITIES];
+uint32_t entity_count = 0;
 
 void create_list(){
     for(uint32_t i = 0; i < MAX_ENTITIES; i++) {
@@ -29,7 +30,9 @@ uint32_t create_entity() {
     for (uint32_t i = 0; i < MAX_ENTITIES; i++) {
         if (free_list[i]) {
             free_list[i] = false;
+            entity_count++;
             return i;
+
         }
     }
     return INVALID_ID;
@@ -43,6 +46,7 @@ void destroy_entity(uint32_t &id) {
     has_health[id] = false;
     has_bounding[id] = false;
     has_weapon[id] = false;
+    entity_count--;
 }
 
 bool entity_alive(uint32_t &id) {
