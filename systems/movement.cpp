@@ -35,7 +35,7 @@ int velocity_y(cvel_y) {
     switch (move) {
         case Movement::Jump:
             if (cvel_y < limit) return (cvel_y + accel_y(cvel_y));
-            else return cvel_x;
+            else return cvel_y;
 
        
     }
