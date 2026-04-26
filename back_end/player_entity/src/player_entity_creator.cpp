@@ -41,10 +41,10 @@ void destroy_entity(uint32_t id) {
     // clear components first, then release the slot
     has_position[id] = false;
     has_velocity[id] = false;
-    has_health[id]   = false;
+    has_health[id] = false;
     has_bounding[id] = false;
-    has_weapon[id]   = false;
-    free_list[id]    = true;
+    has_weapon[id] = false;
+    free_list[id] = true;
     entity_count--;
 }
 
@@ -55,25 +55,25 @@ bool entity_alive(uint32_t id) {
 // --- Component adders ---
 void add_position(uint32_t id, int x, int y) {
     if (id >= MAX_ENTITIES) return;
-    position[id]     = {x, y};
+    position[id] = {x, y};
     has_position[id] = true;
 }
 
 void add_velocity(uint32_t id, int dx, int dy) {
     if (id >= MAX_ENTITIES) return;
-    velocity[id]     = {dx, dy};
+    velocity[id] = {dx, dy};
     has_velocity[id] = true;
 }
 
 void add_health(uint32_t id, int hp) {
     if (id >= MAX_ENTITIES) return;
-    health[id]     = {hp};
+    health[id] = {hp};
     has_health[id] = true;
 }
 
 void add_bounding(uint32_t id, int size_x, int size_y, bool is_collide) {
     if (id >= MAX_ENTITIES) return;
-    bounding[id]     = {size_x, size_y, is_collide};
+    bounding[id] = {size_x, size_y, is_collide};
     has_bounding[id] = true;
 }
 
@@ -81,6 +81,6 @@ void add_weapon(uint32_t id, const char* name, int dmg) {
     if (id >= MAX_ENTITIES) return;
     std::strncpy(weapon[id].name, name, CHAR_LIMIT - 1);
     weapon[id].name[CHAR_LIMIT - 1] = '\0';
-    weapon[id].dmg   = dmg;
-    has_weapon[id]   = true;
+    weapon[id].dmg = dmg;
+    has_weapon[id] = true;
 }
