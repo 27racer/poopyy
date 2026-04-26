@@ -1,48 +1,44 @@
 #include <fstream>
 #include <iostream>
+#include <sstream>
 #include <string>
 #include <vector>
 #include "components.h"
 #include "player_entity_creator.h"
 
 
-std::string line;
-std::ifstream file;
 std::vector<std::vector<std::string>> entities;
 
-std::ifstream file("placeholder.txt");
-std::ofstream file("");
-
-void read_entity_file(file){
+void read_entity_file(const std::string& path){
+    std::ifstream file(path);
     if(!file.is_open()){
         std::cerr << "Error: could not open file" << std::endl;
         return;
     }
-    
-    while(std::getline(file,line)){
-        std::vector<std::string> entity_instance;
-        while (line >> x){
-            entity_instance.push_back(x);
 
+    std::string line;
+    while(std::getline(file, line)){
+        std::istringstream iss(line);
+        std::vector<std::string> entity_instance;
+        std::string tok;
+        while (iss >> tok){
+            entity_instance.push_back(tok);
         }
-        entities.push_back(entity_instance);
+        if (!entity_instance.empty()) entities.push_back(std::move(entity_instance));
     }
-    file.close();
 }
 
 //create the entity
-void update_components(file){
-    for(int i = 0; i < entities.size(); i++){
-        for(int j = 0; j < entities[i].size(); j++){
-            if (entities[i][0]) create_entity();
-        }
+void update_components(){
+    for(std::size_t i = 0; i < entities.size(); i++){
+        if (!entities[i].empty()) create_entity();
     }
 }
 
 void save_file() {
     std::ofstream saveFile("save.txt");
     if (saveFile.is_open()) {
-        //write some things here 
+        //write some things here
     }
 }
 

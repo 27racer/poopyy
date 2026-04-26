@@ -5,9 +5,11 @@
 
 #include <cstdint>
 
-inline constexpr uint32_t GRAVITY = 1; // not sure about this yet
+inline constexpr float GRAVITY = 10.0f; // pixels/frame², was uint32_t=1 which truncated to 0 in accel_y()
 inline constexpr uint32_t MAX_PLAYER_ENTITIES = 1000; // number of player-like entities
 inline constexpr uint32_t CHAR_LIMIT = 32;
+inline constexpr uint32_t ACCEL = 1;
+
 
 
 struct Position {
