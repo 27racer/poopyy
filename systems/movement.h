@@ -4,15 +4,15 @@
 enum class Movement {
     Forward,
     Backward,
-    Jump
+    Jump,
+    Idle
 };
 
 int accel_x();
-
-int velocity_x(cvel_x);
-
 int accel_y();
 
-int velocity_y(cvel_y);
+// limit caps the speed magnitude; m selects the direction of acceleration
+int velocity_x(int cvel_x, Movement m, int limit);
+int velocity_y(int cvel_y, Movement m, int limit);
 
-#endif MOVEMENT_H
+#endif 
