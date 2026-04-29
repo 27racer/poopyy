@@ -66,9 +66,12 @@ FTXUI_OBJS := $(patsubst $(FTXUI_ROOT)/src/%.cpp, $(BUILD)/ftxui/%.o, $(FTXUI_SR
 ALL_OBJS := $(GAME_OBJS) $(FTXUI_OBJS)
 
 # ── rules ─────────────────────────────────────────────────────────────────────
-.PHONY: all clean
+.PHONY: all clean submodules
 
-all: $(TARGET)
+submodules:
+	git submodule update --init --recursive
+
+all: submodules $(TARGET)
 
 $(TARGET): $(ALL_OBJS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
