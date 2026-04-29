@@ -1,3 +1,4 @@
+#include "run_game.h"
 #include "player_entity_creator.h"
 #include "movement.h"
 #include "render.h"
@@ -9,6 +10,7 @@
 #include <ftxui/component/component.hpp>
 #include <ftxui/component/event.hpp>
 #include <ftxui/screen/terminal.hpp>
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <mutex>
@@ -27,7 +29,9 @@ static const Color kGreen   = Color::RGB(60,  200, 60);
 static const Color kDim     = Color::RGB(100, 80,  40);
 static const Color kBgDark  = Color::RGB(10,  6,   2);
 
-int main() {
+void run_level1() {
+    // Reset ECS state between runs
+    std::fill(std::begin(entity_tag), std::end(entity_tag), EntityTag::None);
     create_list();
 
     auto sz = Terminal::Size();
@@ -42,10 +46,13 @@ int main() {
     Level1State lvl_state;
     level1_init(lvl_state, player, map_box);
 
-    std::atomic<Movement> input{Movement::Idle};
-    std::atomic<bool>     running{true};
+    // Separate atomics per action so multiple inputs can fire in the same tick
+    std::atomic<Movement> h_input{Movement::Idle}; // Left / Right / Idle
+    std::atomic<bool>     jump_input{false};
+    std::atomic<bool>     dash_input{false};
+    std::atomic<bool>     down_input{false};
     std::atomic<bool>     shoot_input{false};
-    std::atomic<bool>     down_input{false};  // fast-fall (4th direction)
+    std::atomic<bool>     running{true};
 
     auto screen = ScreenInteractive::Fullscreen();
 
@@ -59,43 +66,64 @@ int main() {
         while (running) {
             {
                 std::lock_guard<std::mutex> lock(entity_mutex);
-                Movement m = input.exchange(Movement::Idle);
+
+                // Read all inputs this tick
+                Movement h   = h_input.exchange(Movement::Idle);
+                bool jump    = jump_input.exchange(false);
+                bool dash    = dash_input.exchange(false);
+                bool down    = down_input.exchange(false);
+                bool shoot   = shoot_input.exchange(false);
+
+                // Key-repeat bridging for horizontal movement only
                 auto now = std::chrono::steady_clock::now();
-                if (m == Movement::Left || m == Movement::Right) {
-                    if (m == last_dir) in_repeat = true;
-                    else               in_repeat = false;
+                if (h == Movement::Left || h == Movement::Right) {
+                    in_repeat     = (h == last_dir);
                     last_key_time = now;
-                    last_dir      = m;
-                } else if (m == Movement::Idle) {
-                    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                                  now - last_key_time).count();
-                    long window = in_repeat ? 60L : 500L;
-                    if (ms < window) m = last_dir;
+                    last_dir      = h;
+                } else {
+                    auto ms   = std::chrono::duration_cast<std::chrono::milliseconds>(
+                                    now - last_key_time).count();
+                    long win  = in_repeat ? 60L : 500L;
+                    if (ms < win) h = last_dir;
                     else { last_dir = Movement::Idle; in_repeat = false; }
                 }
 
+                // Dash: multiply current move speed by a factor; fall back to
+                // last-held direction if standing still.
                 if (dash_cooldown > 0) dash_cooldown--;
-                if (m == Movement::Dash && dash_cooldown == 0) {
-                    velocity[player].dx = velocity_x(velocity[player].dx,
-                                                     Movement::Dash, 0.5f);
+                bool dashed = false;
+                if (dash && dash_cooldown == 0) {
+                    constexpr float DASH_MULT = 4.0f;
+                    if (std::fabs(velocity[player].dx) > 0.01f) {
+                        velocity[player].dx *= DASH_MULT;
+                    } else {
+                        float dir = (last_dir == Movement::Left) ? -1.0f : 1.0f;
+                        velocity[player].dx = dir * 0.5f * DASH_MULT;
+                    }
                     dash_cooldown = 45;
-                    m = Movement::Idle;
+                    dashed = true;
                 }
 
-                velocity[player].dx = velocity_x(velocity[player].dx, m, 0.5f);
-                velocity[player].dy = velocity_y(velocity[player].dy, m, 0.8f);
+                // Horizontal velocity (skip when dashed — don't clobber boost)
+                if (!dashed)
+                    velocity[player].dx = velocity_x(velocity[player].dx, h, 0.5f);
 
-                // Down direction: fast-fall / 4th direction
-                if (down_input.exchange(false))
+                // Vertical velocity — jump and gravity are independent of horizontal
+                if (jump)
+                    velocity[player].dy = velocity_y(velocity[player].dy, Movement::Jump, 0.8f);
+                else
+                    velocity[player].dy = velocity_y(velocity[player].dy, Movement::Idle, 0.8f);
+
+                // Fast-fall
+                if (down)
                     velocity[player].dy += 0.4f;
 
                 position[player].x += velocity[player].dx;
                 position[player].y += velocity[player].dy;
 
                 apply_map_collision(player);
-                apply_platform_collision(player);  // one-way platform landing
+                apply_platform_collision(player);
 
-                bool shoot = shoot_input.exchange(false);
                 level1_update(lvl_state, shoot);
             }
             screen.PostEvent(Event::Custom);
@@ -154,18 +182,18 @@ int main() {
             return true;
         }
         if (event == Event::ArrowLeft  || event == Event::Character('a'))
-            { input = Movement::Left;  return true; }
+            { h_input = Movement::Left;  return true; }
         if (event == Event::ArrowRight || event == Event::Character('d'))
-            { input = Movement::Right; return true; }
+            { h_input = Movement::Right; return true; }
         if (event == Event::ArrowUp    || event == Event::Character(' ')
             || event == Event::Character('w'))
-            { input = Movement::Jump;  return true; }
+            { jump_input = true;         return true; }
         if (event == Event::ArrowDown  || event == Event::Character('s'))
-            { down_input = true;       return true; }
+            { down_input = true;         return true; }
         if (event == Event::Character('e'))
-            { input = Movement::Dash;  return true; }
+            { dash_input = true;         return true; }
         if (event == Event::Character('f'))
-            { shoot_input = true;      return true; }
+            { shoot_input = true;        return true; }
         return false;
     });
 
@@ -173,5 +201,4 @@ int main() {
 
     running = false;
     game_thread.join();
-    return 0;
 }

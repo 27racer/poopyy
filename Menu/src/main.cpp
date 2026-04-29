@@ -21,7 +21,7 @@ struct AnimState {
   bool blink = true;
 };
 
-int main() {
+int run_menu() {
   auto screen = ScreenInteractive::TerminalOutput();
 
   // ─── Menu ────────────────────────────────────────────────────────────────
@@ -34,9 +34,9 @@ int main() {
   };
 
   const std::vector<std::string> kMenuSubs = {
-    "Begin your hunt for the two keys",
-    "Resume your last session",
-    "Level 1 · Level 2 · Boss Fight",
+    "Press ENTER to start Level 1",
+    "Press ENTER to continue from Level 1",
+    "Press ENTER to play Level 1 – Warrens",
     "Audio / Video / Controls",
     "Return to OS",
   };
@@ -44,23 +44,24 @@ int main() {
   // ─── Panel Data ──────────────────────────────────────────────────────────
   const std::vector<std::vector<std::string>> kPanelLines = {
     {
-      "OBJECTIVE",
-      "Traverse Level 1 & Level 2",
-      "Defeat enemies to collect keys",
-      "Unlock the boss door",
-      "Defeat final boss to win"
+      "NEW GAME",
+      ">> ENTER to launch Level 1 <<",
+      "Traverse the Warrens",
+      "Defeat 10 enemies",
+      "Survive to win"
     },
     {
       "CONTINUE",
-      "Resume your last saved run",
-      "Progress is automatically saved",
+      ">> ENTER to resume Level 1 <<",
+      "Progress auto-saved",
       "Good luck..."
     },
     {
       "LEVELS",
-      "Stage 1 - Warrens",
-      "Stage 2 - Foundry",
-      "Stage 3 - Boss (locked)"
+      ">> ENTER to play Level 1 <<",
+      "Stage 1 - Warrens  [PLAYABLE]",
+      "Stage 2 - Foundry  [LOCKED]",
+      "Stage 3 - Boss     [LOCKED]"
     },
     {
       "SETTINGS",
@@ -199,11 +200,12 @@ int main() {
       selected = (selected + 1) % kMenuLabels.size();
       return true;
     }
-    if (e == Event::Return && selected == 4) {
+    if (e == Event::Return) {
       screen.Exit();
       return true;
     }
     if (e == Event::Character('q')) {
+      selected = 4;  // QUIT
       screen.Exit();
       return true;
     }
@@ -227,5 +229,5 @@ int main() {
   running = false;
   t.join();
 
-  return 0;
+  return selected;
 }
