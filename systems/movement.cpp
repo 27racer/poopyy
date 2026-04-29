@@ -14,7 +14,7 @@ float velocity_x(float cvel_x, Movement m, float limit) {
         case Movement::Left:
             return std::max(-limit, std::min(limit, cvel_x - accel_x()));
         case Movement::Dash:
-            return (cvel_x >= 0.0f) ? limit * 3.0f : -(limit * 3.0f);
+            return (cvel_x >= 0.0f) ? limit * 6.0f : -(limit * 6.0f);
         case Movement::Jump:
             return cvel_x;
         case Movement::Idle:
