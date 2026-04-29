@@ -2,17 +2,18 @@
 #define MOVEMENT_H
 
 enum class Movement {
-    Forward,
-    Backward,
+    Left,
+    Right,
     Jump,
+    Dash,
     Idle
 };
 
-int accel_x();
-int accel_y();
+float accel_x();
+float accel_y();
 
 // limit caps the speed magnitude; m selects the direction of acceleration
-int velocity_x(int cvel_x, Movement m, int limit);
-int velocity_y(int cvel_y, Movement m, int limit);
+float velocity_x(float cvel_x, Movement m, float limit);
+float velocity_y(float cvel_y, Movement m, float limit);
 
-#endif 
+#endif

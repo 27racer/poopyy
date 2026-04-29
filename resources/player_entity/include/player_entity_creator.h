@@ -14,6 +14,7 @@ extern bool has_velocity[MAX_ENTITIES];
 extern bool has_health  [MAX_ENTITIES];
 extern bool has_bounding[MAX_ENTITIES];
 extern bool has_weapon  [MAX_ENTITIES];
+extern bool has_collider[MAX_ENTITIES];
 
 //hold the values for each component
 extern Position position[MAX_ENTITIES];
@@ -21,6 +22,7 @@ extern Velocity velocity[MAX_ENTITIES];
 extern Health   health  [MAX_ENTITIES];
 extern Bounding bounding[MAX_ENTITIES];
 extern Weapon   weapon  [MAX_ENTITIES];
+extern Collider collider[MAX_ENTITIES];
  
 extern bool     free_list[MAX_ENTITIES];
 extern uint32_t entity_count;
@@ -39,11 +41,12 @@ void destroy_entity(uint32_t id);
 bool entity_alive(uint32_t id);
 
 // --- Attach individual components after create_entity() ---
-void add_position(uint32_t id, int x, int y);
-void add_velocity(uint32_t id, int dx, int dy);
+void add_position(uint32_t id, float x, float y);
+void add_velocity(uint32_t id, float dx, float dy);
 void add_health  (uint32_t id, int hp);
 void add_bounding(uint32_t id, int size_x, int size_y, bool is_collide);
 void add_weapon  (uint32_t id, const char* name, int dmg);
+void add_collider(uint32_t id, int x, int y, int w, int h);
  
 #endif // PLAYER_ENTITY_CREATOR_H
  

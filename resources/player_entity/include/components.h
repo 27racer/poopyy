@@ -5,21 +5,21 @@
 
 #include <cstdint>
 
-inline constexpr float GRAVITY = 10.0f; // pixels/frame², was uint32_t=1 which truncated to 0 in accel_y()
-inline constexpr uint32_t MAX_PLAYER_ENTITIES = 1000; // number of player-like entities
-inline constexpr uint32_t CHAR_LIMIT = 32;
-inline constexpr uint32_t ACCEL = 1;
+inline constexpr float    GRAVITY            = 10.0f;
+inline constexpr uint32_t MAX_PLAYER_ENTITIES = 1000;
+inline constexpr uint32_t CHAR_LIMIT          = 32;
+inline constexpr float    ACCEL               = 0.08f;
 
 
 
 struct Position {
-    int x;
-    int y;
+    float x;
+    float y;
 };
 
 struct Velocity {
-    int dx;
-    int dy;
+    float dx;
+    float dy;
 };
 
 struct Health {
@@ -36,8 +36,14 @@ struct Weapon {
     char name[CHAR_LIMIT];
     int dmg;
 };
+
+struct Collider {
+    int x, y;  // top-left corner (game units)
+    int w, h;  // dimensions (game units)
+};
+
 enum class Perks {
-  Speed,
+  Dash,
   Regen,  
 };
 

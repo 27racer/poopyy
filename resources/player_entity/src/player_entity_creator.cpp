@@ -7,12 +7,14 @@ Velocity velocity[MAX_ENTITIES];
 Health   health  [MAX_ENTITIES];
 Bounding bounding[MAX_ENTITIES];
 Weapon   weapon  [MAX_ENTITIES];
+Collider collider[MAX_ENTITIES];
 
 bool has_position[MAX_ENTITIES];
 bool has_velocity[MAX_ENTITIES];
 bool has_health  [MAX_ENTITIES];
 bool has_bounding[MAX_ENTITIES];
 bool has_weapon  [MAX_ENTITIES];
+bool has_collider[MAX_ENTITIES];
 
 //initialize the free list
 bool free_list[MAX_ENTITIES];
@@ -44,6 +46,7 @@ void destroy_entity(uint32_t id) {
     has_health[id] = false;
     has_bounding[id] = false;
     has_weapon[id] = false;
+    has_collider[id] = false;
     free_list[id] = true;
     entity_count--;
 }
@@ -53,13 +56,13 @@ bool entity_alive(uint32_t id) {
 }
 
 // --- Component adders ---
-void add_position(uint32_t id, int x, int y) {
+void add_position(uint32_t id, float x, float y) {
     if (id >= MAX_ENTITIES) return;
     position[id] = {x, y};
     has_position[id] = true;
 }
 
-void add_velocity(uint32_t id, int dx, int dy) {
+void add_velocity(uint32_t id, float dx, float dy) {
     if (id >= MAX_ENTITIES) return;
     velocity[id] = {dx, dy};
     has_velocity[id] = true;
@@ -83,4 +86,10 @@ void add_weapon(uint32_t id, const char* name, int dmg) {
     weapon[id].name[CHAR_LIMIT - 1] = '\0';
     weapon[id].dmg = dmg;
     has_weapon[id] = true;
+}
+
+void add_collider(uint32_t id, int x, int y, int w, int h) {
+    if (id >= MAX_ENTITIES) return;
+    collider[id] = {x, y, w, h};
+    has_collider[id] = true;
 }
