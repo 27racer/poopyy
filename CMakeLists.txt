@@ -17,10 +17,13 @@ FetchContent_MakeAvailable(ftxui)
 set(SOURCES
     gameloop.cpp
     resources/player_entity/src/player_entity_creator.cpp
+    resources/player_entity/src/entity_tags.cpp
     resource_manager/current_state.cpp
     systems/movement.cpp
     systems/render.cpp
     map_assets/map.cpp
+    map_assets/platform.cpp
+    level1/level1.cpp
 )
 
 add_executable(game ${SOURCES})
@@ -30,6 +33,7 @@ target_include_directories(game PRIVATE
     resource_manager
     systems
     map_assets
+    level1
 )
 
 target_link_libraries(game PRIVATE

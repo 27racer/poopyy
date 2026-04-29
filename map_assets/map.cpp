@@ -1,5 +1,6 @@
 //currently this is just a coordinate system
 #include "map.h"
+#include "entity_tags.h"
 #include "player_entity_creator.h"
 #include <algorithm>
 
@@ -18,6 +19,7 @@ void apply_map_collision(uint32_t id) {
 
     for (uint32_t other = 0; other < MAX_ENTITIES; other++) {
         if (!entity_alive(other) || !has_collider[other]) continue;
+        if (entity_tag[other] == EntityTag::Platform) continue; // handled by apply_platform_collision
         const Collider& c = collider[other];
 
         position[id].x = std::max((float)c.x,
