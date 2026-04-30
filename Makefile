@@ -70,14 +70,14 @@ GAME_SRCS := \
     resource_manager/current_state.cpp \
     systems/movement.cpp \
     systems/render.cpp \
-    map_assets/map.cpp \
+    resources/map_assets/map.cpp \
     Menu/src/ui_constants.cpp
 
 GAME_INCS := \
     -Iresources/player_entity/include \
     -Iresource_manager \
     -Isystems \
-    -Imap_assets \
+    -Iresources/map_assets \
     -IMenu/src \
     $(FINC)
 
