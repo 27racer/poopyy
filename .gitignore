@@ -5,3 +5,7 @@
 # CMake build output (regenerated locally, don't commit)
 _cmake_build/
 build/
+
+# Compiled binaries
+game
+ultrabill
