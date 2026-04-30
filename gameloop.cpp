@@ -16,6 +16,7 @@
 #include <mutex>
 #include <string>
 #include <thread>
+#include <cmath>
 
 using namespace ftxui;
 
